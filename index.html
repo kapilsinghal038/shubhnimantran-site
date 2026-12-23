@@ -143,8 +143,10 @@ footer{border-top:1px solid var(--line);background:var(--hero)}
   .viewer-info{width:100%;max-width:420px}
   .viewer-name{font-size:32px}
   .wrap{padding:0 20px}
-  .bar-in{gap:12px}
-  .bar-nav{display:none}
+  html{scroll-padding-top:124px}
+  .bar-in{flex-wrap:wrap;gap:0 12px;height:auto;padding-top:8px}
+  .bar-nav{order:1;flex-basis:100%;margin:0 -12px;padding-bottom:4px;overflow-x:auto}
+  .bar-nav a{padding:12px;white-space:nowrap}
   .bar .btn span{display:none}
   .bar .btn{margin-left:auto;width:44px;height:44px;padding:0}
   .bar .btn + .btn{margin-left:0}
