@@ -143,10 +143,12 @@ footer{border-top:1px solid var(--line);background:var(--hero)}
   .viewer-info{width:100%;max-width:420px}
   .viewer-name{font-size:32px}
   .wrap{padding:0 20px}
-  html{scroll-padding-top:124px}
   .bar-in{flex-wrap:wrap;gap:0 12px;height:auto;padding-top:8px}
-  .bar-nav{order:1;flex-basis:100%;margin:0 -12px;padding-bottom:4px;overflow-x:auto}
-  .bar-nav a{padding:12px;white-space:nowrap}
+  html{scroll-padding-top:128px}
+  .bar .brand{gap:8px;font-size:16px;white-space:nowrap}
+  .bar-nav{order:1;flex-basis:100%;gap:8px;padding:8px 0 12px}
+  .bar-nav a{flex:1;padding:10px 4px;text-align:center;white-space:nowrap;border:1px solid var(--line-2);color:var(--ink)}
+  .bar-nav a[aria-current]{border-color:var(--gold)}
   .bar .btn span{display:none}
   .bar .btn{margin-left:auto;width:44px;height:44px;padding:0}
   .bar .btn + .btn{margin-left:0}
