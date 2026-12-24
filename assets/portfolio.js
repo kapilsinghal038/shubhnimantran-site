@@ -28,62 +28,16 @@
       },
       { rootMargin: '-45% 0px -50% 0px' },
     );
-    document.querySelectorAll('.tier').forEach(function (s) {
+    document.querySelectorAll('.tier, .storey').forEach(function (s) {
       io.observe(s);
     });
-  }
-
-  // Card previews (public site): one plays at a time, never several at once. With a mouse, the card
-  // under the pointer (or focused); on touch screens, the card in the middle of the screen.
-  var loops = Array.prototype.slice.call(document.querySelectorAll('.card-media video'));
-  var playing = null;
-  function playOnly(v) {
-    if (playing && playing !== v) {
-      playing.pause();
-      playing.currentTime = 0;
-    }
-    playing = v;
-    if (v) v.play().catch(function () {});
-  }
-  if (loops.length && !reduceMotion.matches) {
-    if (window.matchMedia('(hover: hover)').matches) {
-      loops.forEach(function (v) {
-        var media = v.closest('.card-media');
-        var card = v.closest('.card');
-        media.addEventListener('mouseenter', function () {
-          playOnly(v);
-        });
-        media.addEventListener('focus', function () {
-          playOnly(v);
-        });
-        card.addEventListener('mouseleave', function () {
-          if (playing === v) playOnly(null);
-        });
-        media.addEventListener('blur', function () {
-          if (playing === v) playOnly(null);
-        });
-      });
-    } else if ('IntersectionObserver' in window) {
-      var mid = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) playOnly(e.target);
-            else if (playing === e.target) playOnly(null);
-          });
-        },
-        { rootMargin: '-45% 0px -45% 0px' },
-      );
-      loops.forEach(function (v) {
-        mid.observe(v);
-      });
-    }
   }
 
   // Viewer: the invitation in a phone frame. Internal portfolio: the live website, its video and PDF.
   // Public site: the recorded preview loop and the film, with a WhatsApp enquiry for that design.
   var dialog = document.querySelector('.viewer');
   if (!dialog || typeof dialog.showModal !== 'function') return;
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card, .win'));
   var frame = dialog.querySelector('iframe');
   var video = dialog.querySelector('.viewer video');
   var modeButtons = Array.prototype.slice.call(dialog.querySelectorAll('[data-mode]'));
