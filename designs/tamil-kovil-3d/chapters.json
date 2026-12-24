@@ -1,0 +1,42 @@
+[
+  {
+    "label": "Opening",
+    "at": 0
+  },
+  {
+    "label": "Temple",
+    "at": 12.9
+  },
+  {
+    "label": "Invitation",
+    "at": 36.1
+  },
+  {
+    "label": "Story",
+    "at": 51.5
+  },
+  {
+    "label": "Muhurtham",
+    "at": 61.2
+  },
+  {
+    "label": "Events",
+    "at": 68.9
+  },
+  {
+    "label": "Venue",
+    "at": 76.7
+  },
+  {
+    "label": "Feast",
+    "at": 84.4
+  },
+  {
+    "label": "RSVP",
+    "at": 92.1
+  },
+  {
+    "label": "Blessings",
+    "at": 99.9
+  }
+]

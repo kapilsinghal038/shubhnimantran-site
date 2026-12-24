@@ -33,8 +33,7 @@
     });
   }
 
-  // Viewer: the invitation in a phone frame. Internal portfolio: the live website, its video and PDF.
-  // Public site: the recorded preview loop and the film, with a WhatsApp enquiry for that design.
+  // Viewer (internal portfolio only): the live website in a phone frame, its video and PDF.
   var dialog = document.querySelector('.viewer');
   if (!dialog || typeof dialog.showModal !== 'function') return;
   var cards = Array.prototype.slice.call(document.querySelectorAll('.card, .win'));
@@ -46,7 +45,7 @@
   };
   var current = -1;
 
-  var source = { site: 'site', loop: 'loop', video: 'video' };
+  var source = { site: 'site', video: 'video' };
 
   function setMode(mode) {
     var d = cards[current].dataset;
@@ -56,13 +55,10 @@
       video.pause();
     } else {
       var src = d[source[mode]];
-      var loop = mode === 'loop';
-      video.muted = loop;
-      video.loop = loop;
-      video.controls = !loop;
-      video.poster = (loop ? d.loopPoster : d.poster) || '';
+      video.controls = true;
+      video.poster = d.poster || '';
       if (video.getAttribute('src') !== src) video.src = src;
-      if (!(loop && reduceMotion.matches)) video.play().catch(function () {});
+      video.play().catch(function () {});
     }
     modeButtons.forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
@@ -85,13 +81,6 @@
       pdf.hidden = !d.pdf;
       if (d.pdf) pdf.href = d.pdf;
     }
-    var wa = q('[data-wa]');
-    if (wa) wa.href = d.wa;
-    var full = q('[data-full]');
-    if (full) {
-      full.hidden = !d.full;
-      full.href = d.full;
-    }
     var available = modeButtons.filter(function (b) {
       var has = Boolean(d[source[b.dataset.mode]]);
       b.hidden = !has;
@@ -103,9 +92,9 @@
     video.load();
     if (frame) {
       frame.title = d.name + ' invitation website';
-      frame.src = d.site || 'about:blank';
+      frame.src = d.site;
     }
-    setMode(d.site ? 'site' : 'loop');
+    setMode('site');
   }
 
   function open(i) {
@@ -119,8 +108,8 @@
     var i = cards.findIndex(function (c) {
       return c.id === a.dataset.preview;
     });
-    // On phones a live website opens as a normal page; recorded previews open in the viewer.
-    if (i < 0 || (!wide.matches && cards[i].dataset.site)) return;
+    // On phones the live website opens as a normal page.
+    if (i < 0 || !wide.matches) return;
     e.preventDefault();
     open(i);
   });

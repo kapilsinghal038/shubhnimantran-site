@@ -1,0 +1,26 @@
+[
+  {
+    "label": "Opening",
+    "at": 0
+  },
+  {
+    "label": "Family",
+    "at": 16.6
+  },
+  {
+    "label": "Events",
+    "at": 20.4
+  },
+  {
+    "label": "Ceremony",
+    "at": 28
+  },
+  {
+    "label": "Photos",
+    "at": 31.8
+  },
+  {
+    "label": "Venue",
+    "at": 35.6
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "label": "Opening",
+    "at": 0
+  },
+  {
+    "label": "Countdown",
+    "at": 11.6
+  },
+  {
+    "label": "Welcome",
+    "at": 15.4
+  },
+  {
+    "label": "Couple",
+    "at": 19.2
+  },
+  {
+    "label": "Events",
+    "at": 26.8
+  },
+  {
+    "label": "Story",
+    "at": 53.4
+  },
+  {
+    "label": "Photos",
+    "at": 61
+  },
+  {
+    "label": "Blessings",
+    "at": 68.6
+  },
+  {
+    "label": "Travel",
+    "at": 72.4
+  },
+  {
+    "label": "Stay",
+    "at": 76.2
+  },
+  {
+    "label": "RSVP",
+    "at": 80
+  },
+  {
+    "label": "Contact",
+    "at": 83.8
+  }
+]

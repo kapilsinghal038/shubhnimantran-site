@@ -1,0 +1,30 @@
+[
+  {
+    "label": "Opening",
+    "at": 0
+  },
+  {
+    "label": "Invitation",
+    "at": 12.8
+  },
+  {
+    "label": "Scratch card",
+    "at": 16.6
+  },
+  {
+    "label": "Countdown",
+    "at": 20.4
+  },
+  {
+    "label": "Story",
+    "at": 24.2
+  },
+  {
+    "label": "Events",
+    "at": 28
+  },
+  {
+    "label": "Blessings",
+    "at": 43.2
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "label": "Opening",
+    "at": 0
+  },
+  {
+    "label": "Invitation",
+    "at": 12.8
+  },
+  {
+    "label": "Save the date",
+    "at": 16.6
+  },
+  {
+    "label": "Events",
+    "at": 20.4
+  },
+  {
+    "label": "Countdown",
+    "at": 31.8
+  },
+  {
+    "label": "Photos",
+    "at": 35.6
+  },
+  {
+    "label": "RSVP",
+    "at": 39.4
+  }
+]

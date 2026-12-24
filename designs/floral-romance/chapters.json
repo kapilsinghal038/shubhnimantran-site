@@ -1,0 +1,38 @@
+[
+  {
+    "label": "Opening",
+    "at": 0
+  },
+  {
+    "label": "Invitation",
+    "at": 16.6
+  },
+  {
+    "label": "Story",
+    "at": 20.4
+  },
+  {
+    "label": "Countdown",
+    "at": 24.2
+  },
+  {
+    "label": "Events",
+    "at": 28
+  },
+  {
+    "label": "Photos",
+    "at": 43.2
+  },
+  {
+    "label": "Venue",
+    "at": 54.6
+  },
+  {
+    "label": "Blessings",
+    "at": 58.4
+  },
+  {
+    "label": "Contact",
+    "at": 66
+  }
+]

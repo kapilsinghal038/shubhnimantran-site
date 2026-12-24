@@ -1,0 +1,38 @@
+[
+  {
+    "label": "Opening",
+    "at": 0
+  },
+  {
+    "label": "Family",
+    "at": 12.8
+  },
+  {
+    "label": "Countdown",
+    "at": 16.6
+  },
+  {
+    "label": "Events",
+    "at": 20.4
+  },
+  {
+    "label": "Venue",
+    "at": 35.6
+  },
+  {
+    "label": "Photos",
+    "at": 43.2
+  },
+  {
+    "label": "Blessings",
+    "at": 54.6
+  },
+  {
+    "label": "RSVP",
+    "at": 58.4
+  },
+  {
+    "label": "Share",
+    "at": 66
+  }
+]

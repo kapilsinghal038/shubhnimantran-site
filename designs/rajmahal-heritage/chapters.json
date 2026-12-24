@@ -1,0 +1,34 @@
+[
+  {
+    "label": "Opening",
+    "at": 0
+  },
+  {
+    "label": "Countdown",
+    "at": 12.8
+  },
+  {
+    "label": "Invitation",
+    "at": 16.6
+  },
+  {
+    "label": "Couple",
+    "at": 20.4
+  },
+  {
+    "label": "Events",
+    "at": 28
+  },
+  {
+    "label": "Venue",
+    "at": 47
+  },
+  {
+    "label": "RSVP",
+    "at": 62.2
+  },
+  {
+    "label": "Contact",
+    "at": 66
+  }
+]

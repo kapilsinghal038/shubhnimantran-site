@@ -1,5 +1,5 @@
 // Public landing behaviour: the letter, the visitor's names and the palace windows.
-// The names never leave the page, except inside a WhatsApp message the visitor sends.
+// The names stay in this browser tab, except inside a WhatsApp message the visitor sends.
 (function () {
   var q = function (s) {
     return document.querySelector(s);
@@ -11,7 +11,6 @@
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var a = q('#name-a');
   var b = q('#name-b');
-  var viewer = q('.viewer');
   document.documentElement.classList.add('js');
 
   // The letter: the seal cracks, the flap lifts and the card slides out over the pocket.
@@ -53,26 +52,13 @@
 
   // Names: on the card, the palace, four doors, and in every WhatsApp message.
   var chats = all('a[href^="https://wa.me/"]').map(function (el) {
-    return { el: el, attr: 'href', url: el.href };
-  });
-  all('.win[data-wa]').forEach(function (el) {
-    if (el.dataset.wa) chats.push({ el: el, attr: 'data-wa', url: el.dataset.wa });
+    return { el: el, url: el.href };
   });
   var brand = q('.cartouche span').textContent;
   var fit = function (el, length, room) {
     el.style.setProperty('--fit', Math.min(1, room / Math.max(1, length)).toFixed(3));
   };
   var named = false;
-  // The screen over the viewer's phone that carries the names while the doors are closed.
-  var screen = document.createElement('div');
-  screen.className = 'screen';
-  screen.innerHTML = '<div class="pic" hidden><img alt=""><span class="plate"></span></div>';
-  q('.viewer .phone').append(screen);
-  var sample = document.createElement('p');
-  sample.className = 'viewer-sample';
-  sample.textContent = 'The names and photos inside are samples. We put in yours, add more photos if you wish, and customise the design to your liking.';
-  q('.viewer-desc').after(sample);
-
   function writePlate(plate, one, two) {
     if (plate.dataset.plate === 'royal-durbar') {
       plate.textContent = [one, two]
@@ -113,8 +99,14 @@
       p.hidden = !named;
       if (named) writePlate(p, one, two);
     });
+    // The design pages read this for their own WhatsApp link.
+    try {
+      sessionStorage.setItem('names', both);
+    } catch {
+      // Storage is blocked: those messages just go without the names.
+    }
     chats.forEach(function (c) {
-      c.el.setAttribute(c.attr, named ? c.url + encodeURIComponent('\n\nThe invitation is for ' + both + '.') : c.url);
+      c.el.href = c.url + (named ? encodeURIComponent('\n\nThe invitation is for ' + both + '.') : '');
     });
   }
   a.addEventListener('input', writeNames);
@@ -166,7 +158,7 @@
       w.addEventListener('mouseenter', function () {
         if (named && w.querySelector('.plate')) return;
         // Starts past the fade-in, on the frame the window already shows.
-        film.src = w.dataset.loop + '#t=0.7';
+        film.src = w.id + '/loop.mp4#t=0.7';
         film.style.opacity = 0;
         w.querySelector('.pic').append(film);
         film.play().catch(function () {});
@@ -180,37 +172,4 @@
       film.style.opacity = 1;
     });
   }
-
-  // Viewer: the closed doors, with the visitor's names, cover the film until its doors begin to open (1.05 s in).
-  var cover = screen.firstChild;
-  var plate = cover.querySelector('.plate');
-  var video = q('.viewer video');
-  function follow() {
-    if (!viewer.open) return;
-    var match = /^([\w-]+)\/loop\.mp4$/.exec(video.getAttribute('src') || '');
-    var door = named && match ? q('.win .plate[data-plate="' + match[1] + '"]') : null;
-    cover.hidden = !door;
-    if (door) {
-      if (plate.dataset.plate !== match[1]) {
-        plate.dataset.plate = match[1];
-        cover.querySelector('img').src = match[1] + '/loop.jpg';
-      }
-      plate.innerHTML = door.innerHTML;
-      plate.style.cssText = door.style.cssText;
-      cover.style.opacity = video.currentTime < 1.05 ? 1 : 0;
-    }
-    requestAnimationFrame(follow);
-  }
-  document.addEventListener('click', function (e) {
-    if (e.target.closest('[data-preview]')) requestAnimationFrame(follow);
-  });
-  video.addEventListener('loadeddata', function () {
-    if (cover.hidden || calm) return;
-    // A moment to read the names before the doors open.
-    var src = video.src;
-    video.pause();
-    setTimeout(function () {
-      if (viewer.open && video.src === src) video.play().catch(function () {});
-    }, 900);
-  });
 })();
