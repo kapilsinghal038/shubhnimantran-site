@@ -1,0 +1,42 @@
+[
+  {
+    "label": "Opening",
+    "at": 0
+  },
+  {
+    "label": "Haldi",
+    "at": 12.3
+  },
+  {
+    "label": "Mehendi",
+    "at": 22.4
+  },
+  {
+    "label": "Sangeet",
+    "at": 32.5
+  },
+  {
+    "label": "Shubh Vivah",
+    "at": 42.6
+  },
+  {
+    "label": "Invitation",
+    "at": 64.4
+  },
+  {
+    "label": "Couple",
+    "at": 68.2
+  },
+  {
+    "label": "Events",
+    "at": 72
+  },
+  {
+    "label": "RSVP",
+    "at": 83.4
+  },
+  {
+    "label": "Contact",
+    "at": 87.2
+  }
+]
