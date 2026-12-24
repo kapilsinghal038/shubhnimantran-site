@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Digital Invitation Platform//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:anand-karaj._example-royal-durbar@invitation
+DTSTAMP:20270320T043000Z
+DTSTART:20270320T043000Z
+DTEND:20270320T110000Z
+SUMMARY:Anand Karaj & Lunch Reception — Meera & Arjun · Royal Durbar
+LOCATION:Taj Chandigarh\, Sector 17\, Block No. 9\, Sector 17A\, Chandigarh
+DESCRIPTION:Sacred morning Anand Karaj followed by a floral garden lunch re
+ ception.
+END:VEVENT
+END:VCALENDAR

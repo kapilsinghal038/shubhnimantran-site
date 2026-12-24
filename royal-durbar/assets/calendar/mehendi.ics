@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Digital Invitation Platform//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:mehendi._example-royal-durbar@invitation
+DTSTAMP:20270318T123000Z
+DTSTART:20270318T123000Z
+DTEND:20270318T173000Z
+SUMMARY:Mehendi & Jaggo Night — Meera & Arjun · Royal Durbar
+LOCATION:The Rose Lawns\, Sector 16\, Sector 16\, Chandigarh
+DESCRIPTION:Bridal mehendi\, dhol\, boliyan\, and traditional Punjabi dinne
+ r.
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Digital Invitation Platform//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:haldi._example-royal-durbar@invitation
+DTSTAMP:20270319T050000Z
+DTSTART:20270319T050000Z
+DTEND:20270319T093000Z
+SUMMARY:Chooda & Haldi Ceremony — Meera & Arjun · Royal Durbar
+LOCATION:Sharma Residence Lawns\, Sector 35\, Chandigarh
+DESCRIPTION:Morning chooda ceremony with mama-mami\, haldi rituals\, and lu
+ nch.
+END:VEVENT
+END:VCALENDAR

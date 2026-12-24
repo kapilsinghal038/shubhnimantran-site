@@ -87,6 +87,11 @@
     }
     var wa = q('[data-wa]');
     if (wa) wa.href = d.wa;
+    var full = q('[data-full]');
+    if (full) {
+      full.hidden = !d.full;
+      full.href = d.full;
+    }
     var available = modeButtons.filter(function (b) {
       var has = Boolean(d[source[b.dataset.mode]]);
       b.hidden = !has;
