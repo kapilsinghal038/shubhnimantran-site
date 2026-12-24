@@ -42,7 +42,7 @@
       .to('.env-card', { yPercent: -62, duration: 1.05 }, '<.3')
       .set('.env-card', { zIndex: 8 })
       .to('.env-card', { yPercent: -20, scale: 1.16, duration: 0.9 })
-      .to(['.under-hint', '#letter-h', '.letter-lede'], { autoAlpha: 0, duration: 0.3 }, '<-.6')
+      .to(['.under-hint', '#letter-h', '.letter-lede', '.letter-sample'], { autoAlpha: 0, duration: 0.3 }, '<-.6')
       .add(function () {
         q('#letter-h').textContent = 'Who is it for?';
       })
@@ -70,8 +70,7 @@
   q('.viewer .phone').append(screen);
   var sample = document.createElement('p');
   sample.className = 'viewer-sample';
-  sample.textContent = 'The names inside are samples. Yours take their place.';
-  sample.hidden = true;
+  sample.textContent = 'The names and photos inside are samples. We put in yours, add more photos if you wish, and customise the design to your liking.';
   q('.viewer-desc').after(sample);
 
   function writePlate(plate, one, two) {
@@ -110,7 +109,6 @@
     fit(q('.cartouche'), both.length, 18);
     q('#welcome-line').hidden = named;
     q('#welcome-named').hidden = !named;
-    sample.hidden = !named;
     all('.win .plate').forEach(function (p) {
       p.hidden = !named;
       if (named) writePlate(p, one, two);

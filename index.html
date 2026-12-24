@@ -172,7 +172,8 @@ body{font-size:17px;overflow-x:clip}
 .letter{isolation:isolate;display:flex;gap:16px;flex-direction:column;align-items:center;min-height:calc(100svh - 64px);padding:clamp(28px,6vh,64px) 20px 32px;background:var(--hero);overflow:hidden;text-align:center}
 .letter h1{margin:0 0 -4px;max-width:none;font-size:clamp(34px,4.4vw,60px);letter-spacing:-.015em}
 .letter-lede{margin:0;max-width:46ch;color:var(--ink-2);font-size:18px;line-height:1.5;text-wrap:balance}
-.env{--w:min(560px,88vw,54svh);position:relative;width:var(--w);height:calc(var(--w)*.64);margin:auto 0;perspective:1600px}
+.letter-sample{margin-top:4px}
+.env{--w:min(560px,88vw,48svh);position:relative;width:var(--w);height:calc(var(--w)*.64);margin:auto 0;perspective:1600px}
 .env>*{position:absolute}
 .env svg{display:block;width:100%;height:100%;overflow:visible}
 .env-back{inset:0;background:#d8c5a4;border-radius:8px}
@@ -265,7 +266,7 @@ body{font-size:17px;overflow-x:clip}
 @media (max-width:767px){
   .letter{min-height:calc(100svh - 117px)}
   .letter-lede{font-size:17px}
-  .env{--w:min(88vw,46svh)}
+  .env{--w:min(88vw,40svh)}
   .welcome{padding:64px 24px 40px}
   .welcome p{font-size:17px}
   .palace{--cell:30vw}
@@ -284,7 +285,7 @@ body{font-size:17px;overflow-x:clip}
   #tier-1 .win.gate{order:1;width:66vw;margin:0 10vw}
   .gate h3{font-size:16px}
 }
-@media (max-width:359px){.bar .brand{font-size:14px}.bar-in{gap:0 8px}}
+@media (max-width:359px){.bar .brand{font-size:13px}.bar-in{gap:0 8px}}
 @media (prefers-reduced-motion:reduce){.leaf{transition:none}}
 </style>
 </head>
@@ -304,7 +305,8 @@ body{font-size:17px;overflow-x:clip}
 <svg width="0" height="0" class="defs" aria-hidden="true"><clipPath id="foil" clipPathUnits="objectBoundingBox"><path d="M0 1V.3C0 .24 .05 .22 .09 .21C.08 .15 .16 .12 .23 .12C.24 .07 .34 .05 .4 .055C.43 .03 .47 .015 .5 0C.53 .015 .57 .03 .6 .055C.66 .05 .76 .07 .77 .12C.84 .12 .92 .15 .91 .21C.95 .22 1 .24 1 .3V1Z"/></clipPath><clipPath id="seal-clip"><circle cx="66" cy="66" r="43"/></clipPath></svg>
 <section class="letter" id="top" aria-labelledby="letter-h">
   <h1 id="letter-h">You have an invitation</h1>
-  <p class="letter-lede">We make digital invitations for weddings, engagements, birthdays, retirements and every celebration in between</p>
+  <p class="letter-lede">We make digital invitations for weddings, engagements, birthdays, retirements and every celebration in between. Each one is customised to your liking, with more of your photos if you wish.</p>
+  <a class="btn btn-primary letter-sample" href="royal-durbar/" target="_blank" rel="noopener">See a full sample website</a>
   <div class="env">
     <div class="env-back"></div>
     <div class="env-card">
@@ -326,7 +328,7 @@ body{font-size:17px;overflow-x:clip}
     <h2>Every window holds a celebration</h2>
     <p id="welcome-line">27 invitations live in this palace. Open a window to see how your guests would be welcomed.</p>
     <p id="welcome-named" hidden>Your names are on the palace, and on <a href="#tier-2">four doors of the Signature floor</a>. Open any window to see how your guests would be welcomed.</p>
-    <p class="welcome-full"><a class="btn btn-ghost" href="royal-durbar/" target="_blank" rel="noopener">Walk through a full invitation website</a><span>Royal Durbar, exactly as a guest receives it</span></p>
+    <p class="welcome-full"><a class="btn btn-ghost" href="royal-durbar/" target="_blank" rel="noopener">See a full sample website</a><span>This is Royal Durbar, as a guest receives it. For yours, we can add more photos and customise the design to your liking.</span></p>
   </div>
   <div class="palace">
     <div class="crown" aria-hidden="true"><svg viewBox="0 0 100 92"><path d="M50 0V16" stroke="#e2bd76" stroke-width="2"/><circle cx="50" cy="12" r="3.5" fill="#e2bd76"/><path d="M12 64C4 40 32 34 50 16C68 34 96 40 88 64Z" fill="#6a1220" stroke="#e2bd76" stroke-width="1.5"/><path d="M50 16C40 36 34 48 34 64M50 16C60 36 66 48 66 64" fill="none" stroke="#e2bd76" stroke-opacity=".5"/><path d="M4 64H96V71H4Z" fill="#7a1827" stroke="#e2bd76"/><path d="M14 71V92M38 71V92M62 71V92M86 71V92" stroke="#e2bd76" stroke-width="3"/></svg><svg viewBox="0 0 100 92"><path d="M50 0V16" stroke="#e2bd76" stroke-width="2"/><circle cx="50" cy="12" r="3.5" fill="#e2bd76"/><path d="M12 64C4 40 32 34 50 16C68 34 96 40 88 64Z" fill="#6a1220" stroke="#e2bd76" stroke-width="1.5"/><path d="M50 16C40 36 34 48 34 64M50 16C60 36 66 48 66 64" fill="none" stroke="#e2bd76" stroke-opacity=".5"/><path d="M4 64H96V71H4Z" fill="#7a1827" stroke="#e2bd76"/><path d="M14 71V92M38 71V92M62 71V92M86 71V92" stroke="#e2bd76" stroke-width="3"/></svg><svg viewBox="0 0 100 92"><path d="M50 0V16" stroke="#e2bd76" stroke-width="2"/><circle cx="50" cy="12" r="3.5" fill="#e2bd76"/><path d="M12 64C4 40 32 34 50 16C68 34 96 40 88 64Z" fill="#6a1220" stroke="#e2bd76" stroke-width="1.5"/><path d="M50 16C40 36 34 48 34 64M50 16C60 36 66 48 66 64" fill="none" stroke="#e2bd76" stroke-opacity=".5"/><path d="M4 64H96V71H4Z" fill="#7a1827" stroke="#e2bd76"/><path d="M14 71V92M38 71V92M62 71V92M86 71V92" stroke="#e2bd76" stroke-width="3"/></svg></div>
