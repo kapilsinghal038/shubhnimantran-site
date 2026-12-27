@@ -215,6 +215,7 @@ body{font-size:17px;overflow-x:clip}
 .storey-head{align-self:center;width:var(--storey);padding:36px 16px 0;text-align:center;border-top:2px solid var(--gold)}
 .storey-head h2{margin:0;color:var(--gold);font-size:28px}
 .storey-head p{margin:4px auto 0;max-width:44ch;color:var(--ink-2);font-size:16px;line-height:1.45;text-wrap:balance}
+.storey-head .storey-best{color:var(--ink)}
 .storey-head::before,.storey-head + .floor ~ .floor::before{content:"";position:absolute;inset:0 -14px auto;height:16px;border-top:2px solid var(--gold);background:radial-gradient(circle at 12px 0,transparent 9px,var(--gold) 9.5px 10.5px,transparent 11px) 0 0/24px 16px repeat-x,var(--roof)}
 .floor{display:flex;justify-content:center;padding:28px calc(var(--cell)*.22) 28px}
 .storey-head + .floor ~ .floor{padding-top:44px}
@@ -249,6 +250,26 @@ body{font-size:17px;overflow-x:clip}
 .win a:hover h3{color:var(--gold)}
 .steps{width:min(100%,calc(var(--cell)*8.1));height:46px;border-top:2px solid var(--gold);background:linear-gradient(var(--roof) 0 14px,#5a0e1a 14px 30px,#480912 30px)}
 
+/* After the palace: how to order, then what customers say */
+.after{padding:clamp(56px,9vh,104px) 20px 0;scroll-margin-top:40px}
+.after:last-child{padding-bottom:clamp(56px,9vh,104px)}
+.after h2{margin:0;text-align:center;text-wrap:balance}
+.order-card{position:relative;max-width:1000px;margin:0 auto;padding:clamp(44px,6vw,72px) clamp(28px,5vw,72px);border-radius:4px;background:var(--card);color:var(--card-ink);text-align:center}
+.order-card::before{content:"";position:absolute;inset:12px;border:1px solid #c39a4e;pointer-events:none}
+.order-card ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:40px 0;padding:0;list-style:none;counter-reset:step}
+.order-card li{counter-increment:step}
+.order-card li::before{content:counter(step);display:block;color:#8a6220;font:400 34px/1 var(--display);font-variant-numeric:lining-nums}
+.order-card h3{margin:12px 0 8px;font:400 23px/1.2 var(--display);color:inherit}
+.order-card p{margin:0;color:#6b3a3a;font-size:17px;line-height:1.5;text-wrap:pretty}
+.order-btn{position:relative;background:var(--card-ink);color:var(--card)}
+.order-btn:hover{background:var(--sill)}
+.order-card .order-note{max-width:44ch;margin:16px auto 0;font-size:16px}
+.reviews{display:flex;flex-wrap:wrap;justify-content:center;gap:40px;max-width:1000px;margin:36px auto 0}
+.reviews figure{flex:1 1 260px;max-width:320px;margin:0;text-align:center}
+.reviews blockquote{margin:0;font:400 21px/1.4 var(--display)}
+.reviews figcaption{margin-top:14px;color:var(--gold)}
+.reviews span{display:block;color:var(--ink-2);font-size:15px}
+
 /* The visitor's names over the sample names, on closed doors */
 .plate{position:absolute;display:grid;place-content:center;text-align:center;font:400 calc(11cqw*var(--fit,1))/1.15 var(--display);white-space:nowrap}
 .plate[hidden]{display:none}
@@ -281,6 +302,7 @@ body{font-size:17px;overflow-x:clip}
   #tier-1 .win.gate{order:1;width:66vw;margin:0 10vw}
   .gate h3{font-size:16px}
 }
+@media (max-width:767px){.order-card ol{grid-template-columns:minmax(0,1fr);gap:28px;margin:32px 0}}
 @media (max-width:359px){.bar .brand{font-size:13px}.bar-in{gap:0 8px}}
 @media (prefers-reduced-motion:reduce){.leaf{transition:none}}
 </style>
@@ -330,7 +352,7 @@ body{font-size:17px;overflow-x:clip}
     <div class="crown" aria-hidden="true"><svg viewBox="0 0 100 92"><path d="M50 0V16" stroke="#e2bd76" stroke-width="2"/><circle cx="50" cy="12" r="3.5" fill="#e2bd76"/><path d="M12 64C4 40 32 34 50 16C68 34 96 40 88 64Z" fill="#6a1220" stroke="#e2bd76" stroke-width="1.5"/><path d="M50 16C40 36 34 48 34 64M50 16C60 36 66 48 66 64" fill="none" stroke="#e2bd76" stroke-opacity=".5"/><path d="M4 64H96V71H4Z" fill="#7a1827" stroke="#e2bd76"/><path d="M14 71V92M38 71V92M62 71V92M86 71V92" stroke="#e2bd76" stroke-width="3"/></svg><svg viewBox="0 0 100 92"><path d="M50 0V16" stroke="#e2bd76" stroke-width="2"/><circle cx="50" cy="12" r="3.5" fill="#e2bd76"/><path d="M12 64C4 40 32 34 50 16C68 34 96 40 88 64Z" fill="#6a1220" stroke="#e2bd76" stroke-width="1.5"/><path d="M50 16C40 36 34 48 34 64M50 16C60 36 66 48 66 64" fill="none" stroke="#e2bd76" stroke-opacity=".5"/><path d="M4 64H96V71H4Z" fill="#7a1827" stroke="#e2bd76"/><path d="M14 71V92M38 71V92M62 71V92M86 71V92" stroke="#e2bd76" stroke-width="3"/></svg><svg viewBox="0 0 100 92"><path d="M50 0V16" stroke="#e2bd76" stroke-width="2"/><circle cx="50" cy="12" r="3.5" fill="#e2bd76"/><path d="M12 64C4 40 32 34 50 16C68 34 96 40 88 64Z" fill="#6a1220" stroke="#e2bd76" stroke-width="1.5"/><path d="M50 16C40 36 34 48 34 64M50 16C60 36 66 48 66 64" fill="none" stroke="#e2bd76" stroke-opacity=".5"/><path d="M4 64H96V71H4Z" fill="#7a1827" stroke="#e2bd76"/><path d="M14 71V92M38 71V92M62 71V92M86 71V92" stroke="#e2bd76" stroke-width="3"/></svg></div>
     <p class="cartouche" aria-live="polite"><span>Shubh Nimantran</span></p>
 <section class="storey" id="tier-3" aria-labelledby="tier-3-h">
-<div class="storey-head"><h2 id="tier-3-h">Premium 3D</h2><p>Cinematic 3D invitations with film-like motion and soundtrack</p></div>
+<div class="storey-head"><h2 id="tier-3-h">Premium 3D</h2><p>Cinematic 3D invitations with film-like motion and soundtrack</p><p class="storey-best">Best for a grand wedding your guests will talk about</p></div>
 <div class="floor"><article class="win" id="banaras-royal-3d"><a href="designs/banaras-royal-3d/">
 <svg class="roof" viewBox="0 0 100 24" aria-hidden="true"><path d="M50 0V7" stroke="#e2bd76" stroke-width="1.5"/><path d="M0 24C18 20 34 6 50 6S82 20 100 24Z" fill="#7a1827" stroke="#e2bd76"/></svg><span class="opening"><span class="arch"><span class="pic"><img src="banaras-royal-3d/loop.jpg" alt="" loading="lazy" width="360" height="640"></span><span class="leaf l"></span><span class="leaf r"></span></span><svg class="frame" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1V.3C0 .24 .05 .22 .09 .21C.08 .15 .16 .12 .23 .12C.24 .07 .34 .05 .4 .055C.43 .03 .47 .015 .5 0C.53 .015 .57 .03 .6 .055C.66 .05 .76 .07 .77 .12C.84 .12 .92 .15 .91 .21C.95 .22 1 .24 1 .3V1Z" fill="none" stroke="#e2bd76" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></span><span class="sill"></span>
 <h3>Banaras Royal Ghat 3D</h3></a></article>
@@ -360,7 +382,7 @@ body{font-size:17px;overflow-x:clip}
 <h3>Vrindavan Raas 3D</h3></a></article></div>
 </section>
 <section class="storey" id="tier-2" aria-labelledby="tier-2-h">
-<div class="storey-head"><h2 id="tier-2-h">Signature</h2><p>Interactive invitations, each with its own story and reveal</p></div>
+<div class="storey-head"><h2 id="tier-2-h">Signature</h2><p>Interactive invitations, each with its own story and reveal</p><p class="storey-best">Best for families who want a theme of their own</p></div>
 <div class="floor"><article class="win" id="ivory-doors"><a href="designs/ivory-doors/">
 <svg class="roof" viewBox="0 0 100 24" aria-hidden="true"><path d="M50 0V7" stroke="#e2bd76" stroke-width="1.5"/><path d="M0 24C18 20 34 6 50 6S82 20 100 24Z" fill="#7a1827" stroke="#e2bd76"/></svg><span class="opening"><span class="arch"><span class="pic"><img src="ivory-doors/loop.jpg" alt="" loading="lazy" width="360" height="640"><span class="plate" data-plate="ivory-doors" hidden></span></span><span class="leaf l"></span><span class="leaf r"></span></span><svg class="frame" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1V.3C0 .24 .05 .22 .09 .21C.08 .15 .16 .12 .23 .12C.24 .07 .34 .05 .4 .055C.43 .03 .47 .015 .5 0C.53 .015 .57 .03 .6 .055C.66 .05 .76 .07 .77 .12C.84 .12 .92 .15 .91 .21C.95 .22 1 .24 1 .3V1Z" fill="none" stroke="#e2bd76" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></span><span class="sill"></span>
 <h3>Ivory Doors</h3></a></article>
@@ -405,7 +427,7 @@ body{font-size:17px;overflow-x:clip}
 <h3>Velvet Storybook</h3></a></article></div>
 </section>
 <section class="storey" id="tier-1" aria-labelledby="tier-1-h">
-<div class="storey-head"><h2 id="tier-1-h">Classic</h2><p>Graceful invitation websites with your names, events, venue and RSVP</p></div>
+<div class="storey-head"><h2 id="tier-1-h">Classic</h2><p>Graceful invitation websites with your names, events, venue and RSVP</p><p class="storey-best">Best for a simple, timeless invitation</p></div>
 <div class="floor"><article class="win" id="neoclassical-editorial"><a href="designs/neoclassical-editorial/">
 <svg class="roof" viewBox="0 0 100 24" aria-hidden="true"><path d="M50 0V7" stroke="#e2bd76" stroke-width="1.5"/><path d="M0 24C18 20 34 6 50 6S82 20 100 24Z" fill="#7a1827" stroke="#e2bd76"/></svg><span class="opening"><span class="arch"><span class="pic"><img src="neoclassical-editorial/loop.jpg" alt="" loading="lazy" width="360" height="640"></span><span class="leaf l"></span><span class="leaf r"></span></span><svg class="frame" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1V.3C0 .24 .05 .22 .09 .21C.08 .15 .16 .12 .23 .12C.24 .07 .34 .05 .4 .055C.43 .03 .47 .015 .5 0C.53 .015 .57 .03 .6 .055C.66 .05 .76 .07 .77 .12C.84 .12 .92 .15 .91 .21C.95 .22 1 .24 1 .3V1Z" fill="none" stroke="#e2bd76" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></span><span class="sill"></span>
 <h3>Neoclassical Editorial</h3></a></article>
@@ -424,6 +446,19 @@ body{font-size:17px;overflow-x:clip}
 </section>
     <div class="steps"></div>
   </div>
+  <section class="after" id="order" aria-labelledby="order-h">
+    <div class="order-card">
+      <h2 id="order-h">Yours, in three steps</h2>
+      <ol>
+        <li><h3>Choose a design</h3><p>Open any window and watch the complete invitation. Not sure? Tell us the occasion and we will suggest one.</p></li>
+        <li><h3>Send us your details</h3><p>Message us your names, dates, venue and photos on WhatsApp. We make the invitation for you.</p></li>
+        <li><h3>Share one link</h3><p>Send it to your guests on WhatsApp. It opens in their browser, with no app to install.</p></li>
+      </ol>
+      <a class="btn order-btn" href="https://wa.me/919782608518?text=Hi%20Shubh.Nimantran.Co%2C%20I'd%20like%20to%20know%20more%20about%20your%20invitation%20websites.%20Please%20send%20me%20a%20quote." target="_blank" rel="noopener noreferrer">Get your quote on WhatsApp</a>
+      <p class="order-note">Tell us your date and the design you like. We will reply with the price and when it can be ready.</p>
+    </div>
+  </section>
+  
 </main>
 <footer>
   <div class="wrap foot-in">

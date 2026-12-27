@@ -6,13 +6,13 @@
 <base href="../../">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Classic Wedding · Wedding Invitation Website</title>
-<meta name="description" content="Elegant, warm classic invitation with an arched hero, ornamental dividers and a multi-day schedule. Suits weddings, birthdays and every kind of celebration.">
+<meta name="description" content="A warm, timeless wedding invitation with your story, every event, and travel and stay details for guests from out of town.">
 <link rel="canonical" href="https://shubhnimantran.co.in/designs/reference-classic-wedding/">
 <meta property="og:url" content="https://shubhnimantran.co.in/designs/reference-classic-wedding/">
 <meta property="og:image" content="https://shubhnimantran.co.in/designs/reference-classic-wedding/walkthrough.jpg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Classic Wedding · Wedding Invitation Website">
-<meta property="og:description" content="Elegant, warm classic invitation with an arched hero, ornamental dividers and a multi-day schedule. Suits weddings, birthdays and every kind of celebration.">
+<meta property="og:description" content="A warm, timeless wedding invitation with your story, every event, and travel and stay details for guests from out of town.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#2c0207">
 <link rel="icon" href="assets/logo.jpg">
@@ -215,6 +215,7 @@ body{font-size:17px;overflow-x:clip}
 .storey-head{align-self:center;width:var(--storey);padding:36px 16px 0;text-align:center;border-top:2px solid var(--gold)}
 .storey-head h2{margin:0;color:var(--gold);font-size:28px}
 .storey-head p{margin:4px auto 0;max-width:44ch;color:var(--ink-2);font-size:16px;line-height:1.45;text-wrap:balance}
+.storey-head .storey-best{color:var(--ink)}
 .storey-head::before,.storey-head + .floor ~ .floor::before{content:"";position:absolute;inset:0 -14px auto;height:16px;border-top:2px solid var(--gold);background:radial-gradient(circle at 12px 0,transparent 9px,var(--gold) 9.5px 10.5px,transparent 11px) 0 0/24px 16px repeat-x,var(--roof)}
 .floor{display:flex;justify-content:center;padding:28px calc(var(--cell)*.22) 28px}
 .storey-head + .floor ~ .floor{padding-top:44px}
@@ -249,6 +250,26 @@ body{font-size:17px;overflow-x:clip}
 .win a:hover h3{color:var(--gold)}
 .steps{width:min(100%,calc(var(--cell)*8.1));height:46px;border-top:2px solid var(--gold);background:linear-gradient(var(--roof) 0 14px,#5a0e1a 14px 30px,#480912 30px)}
 
+/* After the palace: how to order, then what customers say */
+.after{padding:clamp(56px,9vh,104px) 20px 0;scroll-margin-top:40px}
+.after:last-child{padding-bottom:clamp(56px,9vh,104px)}
+.after h2{margin:0;text-align:center;text-wrap:balance}
+.order-card{position:relative;max-width:1000px;margin:0 auto;padding:clamp(44px,6vw,72px) clamp(28px,5vw,72px);border-radius:4px;background:var(--card);color:var(--card-ink);text-align:center}
+.order-card::before{content:"";position:absolute;inset:12px;border:1px solid #c39a4e;pointer-events:none}
+.order-card ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:40px 0;padding:0;list-style:none;counter-reset:step}
+.order-card li{counter-increment:step}
+.order-card li::before{content:counter(step);display:block;color:#8a6220;font:400 34px/1 var(--display);font-variant-numeric:lining-nums}
+.order-card h3{margin:12px 0 8px;font:400 23px/1.2 var(--display);color:inherit}
+.order-card p{margin:0;color:#6b3a3a;font-size:17px;line-height:1.5;text-wrap:pretty}
+.order-btn{position:relative;background:var(--card-ink);color:var(--card)}
+.order-btn:hover{background:var(--sill)}
+.order-card .order-note{max-width:44ch;margin:16px auto 0;font-size:16px}
+.reviews{display:flex;flex-wrap:wrap;justify-content:center;gap:40px;max-width:1000px;margin:36px auto 0}
+.reviews figure{flex:1 1 260px;max-width:320px;margin:0;text-align:center}
+.reviews blockquote{margin:0;font:400 21px/1.4 var(--display)}
+.reviews figcaption{margin-top:14px;color:var(--gold)}
+.reviews span{display:block;color:var(--ink-2);font-size:15px}
+
 /* The visitor's names over the sample names, on closed doors */
 .plate{position:absolute;display:grid;place-content:center;text-align:center;font:400 calc(11cqw*var(--fit,1))/1.15 var(--display);white-space:nowrap}
 .plate[hidden]{display:none}
@@ -281,6 +302,7 @@ body{font-size:17px;overflow-x:clip}
   #tier-1 .win.gate{order:1;width:66vw;margin:0 10vw}
   .gate h3{font-size:16px}
 }
+@media (max-width:767px){.order-card ol{grid-template-columns:minmax(0,1fr);gap:28px;margin:32px 0}}
 @media (max-width:359px){.bar .brand{font-size:13px}.bar-in{gap:0 8px}}
 @media (prefers-reduced-motion:reduce){.leaf{transition:none}}
 
@@ -310,6 +332,13 @@ main.tour{display:grid;grid-template-columns:auto minmax(0,440px);align-items:ce
   .tour-info{width:100%}
   .tour-info h2{margin-top:20px}
   .tour-head{text-align:center}
+  /* The order button stays in reach while the visitor looks around. */
+  main.tour{padding-bottom:104px}
+  .tour .phone{height:calc(100svh - 256px)}
+  .order-bar{position:fixed;inset:auto 0 0;z-index:9;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:rgba(44,2,7,.94);border-top:1px solid var(--line)}
+  .order-bar .btn{width:100%}
+  .tour-actions{margin-top:0}
+  .tour-actions > .btn{margin-top:20px}
 }
 </style>
 <script src="assets/design-page.js" defer></script>
@@ -352,10 +381,10 @@ main.tour{display:grid;grid-template-columns:auto minmax(0,440px);align-items:ce
           <li><button type="button" data-at="83.8">Contact</button></li>
     </ul>
     <div class="tour-actions">
-      <a class="btn btn-primary" href="https://wa.me/919782608518?text=Hi%20Shubh.Nimantran.Co%2C%20I'd%20like%20to%20know%20more%20about%20your%20invitation%20websites.%20I'm%20interested%20in%20%E2%80%9CClassic%20Wedding%E2%80%9D%20(Tier%201)." target="_blank" rel="noopener noreferrer">Order this design on WhatsApp</a>
+      <div class="order-bar"><a class="btn btn-primary" href="https://wa.me/919782608518?text=Hi%20Shubh.Nimantran.Co%2C%20I'd%20like%20to%20know%20more%20about%20your%20invitation%20websites.%20I'm%20interested%20in%20%E2%80%9CClassic%20Wedding%E2%80%9D%20(Tier%201)." target="_blank" rel="noopener noreferrer">Order this design on WhatsApp</a></div>
       
     </div>
-    <p class="tour-desc">Elegant, warm classic invitation with an arched hero, ornamental dividers and a multi-day schedule. Suits weddings, birthdays and every kind of celebration.</p>
+    <p class="tour-desc">A warm, timeless wedding invitation with your story, every event, and travel and stay details for guests from out of town.</p>
     <p class="tour-note"><a class="link" href="reference-classic-wedding/video.mp4">Watch the short film version for WhatsApp</a></p>
     <p class="tour-note">Names, dates and photos are samples. Yours go in their place, and every design can be customised.</p>
   </div>
